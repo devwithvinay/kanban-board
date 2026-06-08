@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boardify</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">▦</div>
+        <div>
+          <h1>Boardify</h1>
+          <p>Modern Kanban task management board</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <input id="searchInput" type="text" placeholder="Search tasks..." />
+        <select id="priorityFilter">
+          <option value="All">All Priority</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="boardSelect"></select>
+
+        <button id="addBoardBtn" class="dark-btn">+ Board</button>
+        <button id="themeBtn" class="icon-btn">🌙</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="board-head">
+        <div>
+          <span>Current Board</span>
+          <h2 id="boardTitle"></h2>
+        </div>
+
+        <button id="addTaskBtn" class="primary-btn">+ Create Task</button>
+      </div>
+
+      <section class="board-grid">
+
+        <div class="board-panel todo-panel">
+          <div class="panel-title">
+            <h3>To Do</h3>
+            <span id="todoCount">0</span>
+          </div>
+          <div class="column" data-status="todo"></div>
+        </div>
+
+        <div class="board-panel progress-panel">
+          <div class="panel-title">
+            <h3>In Progress</h3>
+            <span id="progressCount">0</span>
+          </div>
+          <div class="column" data-status="progress"></div>
+        </div>
+
+        <div class="board-panel done-panel">
+          <div class="panel-title">
+            <h3>Done</h3>
+            <span id="doneCount">0</span>
+          </div>
+          <div class="column" data-status="done"></div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>
+      <p>Developed by <strong>Vinay Kumar</strong></p>
+
+      <a href="https://github.com/devwithvinay" target="_blank">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.18c-3.2.7-3.88-1.54-3.88-1.54-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a10.9 10.9 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+      </a>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modalTitle">Create Task</h2>
+
+      <input id="taskTitle" type="text" placeholder="Task title" class="input" />
+      <textarea id="taskDesc" placeholder="Task description" class="input"></textarea>
+      <input id="taskDate" type="date" class="input" />
+      <input id="taskAssignee" type="text" placeholder="Assignee name" class="input" />
+
+      <select id="taskPriority" class="input">
+        <option value="High">High Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="Low">Low Priority</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="closeModal">Cancel</button>
+        <button id="saveTask">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
