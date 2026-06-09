@@ -6,7 +6,8 @@ Boardify is a modern Kanban-style task management application that helps users o
 
 ## 🚀 Live Demo
 
-🔗 https://your-github-pages-link-here
+🔗
+https://devwithvinay.github.io/kanban-board/
 
 ---
 
